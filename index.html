@@ -491,53 +491,7 @@
       height: 14px;
     }
 
-    /* ── Compact Spec Strip ── */
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 48px;
-    }
-
-    .spec-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .spec-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      color: var(--ink);
-      flex-shrink: 0;
-    }
-
-    .spec-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-
-    .spec-sub {
-      font-size: 0.76rem;
-      color: var(--ink-3);
-    }
-
     @media (max-width: 768px) {
-      .spec-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
       .hero {
         padding: 32px 0 20px;
       }
@@ -693,36 +647,6 @@
           <div class="download-list" id="downloadList"></div>
         </section>
 
-      </div>
-    </div>
-
-    <div class="spec-grid">
-      <div class="spec-card">
-        <div class="spec-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <div>
-          <div class="spec-title">Proses Instan</div>
-          <div class="spec-sub">Langsung simpan ke galeri</div>
-        </div>
-      </div>
-      <div class="spec-card">
-        <div class="spec-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div>
-          <div class="spec-title">Tanpa Watermark</div>
-          <div class="spec-sub">Kualitas asli jernih</div>
-        </div>
-      </div>
-      <div class="spec-card">
-        <div class="spec-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 8 6 4-6 4V8z"/></svg>
-        </div>
-        <div>
-          <div class="spec-title">Video & Audio</div>
-          <div class="spec-sub">Pilih MP4 atau MP3</div>
-        </div>
       </div>
     </div>
   </main>
