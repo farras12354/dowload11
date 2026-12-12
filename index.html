@@ -7,235 +7,58 @@
   <title>Zhafdor — Unduh Video Media Sosial Cepat & Gratis</title>
   <meta name="description" content="Download video TikTok, Instagram, YouTube, Twitter/X, Facebook, Threads, dan Pinterest dengan cepat, kualitas HD, tanpa watermark, dan ringan." />
 
-  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
 
   <style>
-    /* ── Reset & Variable Dasar (Super Ringan & Bersih) ── */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg: #090d16;
-      --bg-card: #111726;
-      --bg-card-hover: #151e32;
-      --surface: #182238;
-      --surface-hover: #1f2b45;
-      --border: #1e293b;
-      --border-focus: #6366f1;
-      
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-light: #818cf8;
-      --cyan: #06b6d4;
-      --green: #10b981;
-      --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.12);
-      
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --radius-xl: 24px;
-      
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      background-image: radial-gradient(80% 50% at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 100%);
-      background-repeat: no-repeat;
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* ── Navbar ── */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(9, 13, 22, 0.95);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .logo-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent) 0%, #4338ca 100%);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
-    }
-
-    .logo-icon svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .logo-name {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #fff;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      transition: color 0.15s, background-color 0.15s;
-    }
-
-    .nav-links a:hover {
-      color: #fff;
-      background: var(--surface);
-    }
-
-    .nav-links a.active {
-      color: #fff;
-      background: rgba(99, 102, 241, 0.15);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-    }
-
-    .nav-toggle {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      width: 38px;
-      height: 38px;
-      color: var(--text);
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .nav-toggle svg {
-      width: 20px;
-      height: 20px;
-    }
-
     /* ── Hero ── */
     .hero {
-      padding: 56px 0 32px;
-      text-align: center;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid rgba(99, 102, 241, 0.25);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent-light);
-      margin-bottom: 20px;
-    }
-
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
+      padding: 48px 0 28px;
+      text-align: left;
     }
 
     .hero h1 {
-      font-size: 2.5rem;
-      line-height: 1.2;
+      font-size: 2.25rem;
+      line-height: 1.15;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      max-width: 680px;
-      margin: 0 auto 16px;
-      color: #fff;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 10px;
     }
 
     .hero p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 540px;
-      margin: 0 auto;
-      line-height: 1.6;
+      color: var(--ink-2);
+      font-size: 1rem;
+      max-width: 560px;
+      line-height: 1.55;
     }
 
-    /* ── Downloader Card (Bersih & Rapi) ── */
+    /* ── Downloader Card ── */
     .tool-wrapper {
-      margin-top: 16px;
-      margin-bottom: 40px;
+      margin-bottom: 48px;
     }
 
     .tool {
-      background: var(--bg-card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-lg);
       padding: 24px;
-      box-shadow: var(--shadow-lg);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
-    /* Platform Tabs (Sleek Horizontal Scroll Pills on Mobile) */
+    /* Platform Tabs */
     .platforms {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       flex-wrap: nowrap;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding: 2px 2px 8px 2px;
-      margin-bottom: 20px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
     .platforms::-webkit-scrollbar {
@@ -243,34 +66,31 @@
     }
 
     .platform-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 18px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 7px 14px;
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--ink-2);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: color 0.15s, background-color 0.15s, border-color 0.15s;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       flex-shrink: 0;
       white-space: nowrap;
     }
 
     .platform-btn:hover {
-      background: var(--surface-hover);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.15);
+      color: var(--ink);
+      background: var(--surface-subtle);
     }
 
     .platform-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
     }
 
     /* Input & Search Button */
@@ -285,24 +105,24 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      background: #0c101a;
-      border: 1.5px solid var(--border);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
       padding: 0 6px 0 14px;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s, background-color 0.15s;
     }
 
     .url-field:focus-within {
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      background: var(--surface);
+      border-color: var(--ink);
     }
 
     .url-icon {
-      width: 18px;
-      height: 18px;
-      color: var(--text-dim);
+      width: 17px;
+      height: 17px;
+      color: var(--ink-3);
       flex-shrink: 0;
-      margin-right: 2px;
+      margin-right: 4px;
     }
 
     .url-input {
@@ -311,52 +131,47 @@
       background: transparent;
       border: none;
       outline: none;
-      color: var(--text);
+      color: var(--ink);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 500;
       padding: 13px 8px;
     }
 
     .url-input::placeholder {
-      color: var(--text-dim);
+      color: var(--ink-3);
       font-weight: 400;
-      font-size: 0.88rem;
     }
 
     .paste-btn {
       flex-shrink: 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      color: var(--ink-2);
+      font-family: inherit;
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 6px 11px;
       cursor: pointer;
       transition: all 0.15s;
       white-space: nowrap;
     }
 
     .paste-btn:hover {
-      background: var(--surface-hover);
-      color: #fff;
-      border-color: rgba(99, 102, 241, 0.4);
-    }
-
-    .paste-btn:active {
-      transform: scale(0.96);
+      color: var(--ink);
+      border-color: var(--border-strong);
     }
 
     .btn-download {
       padding: 0 24px;
       height: 48px;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
-      border: none;
+      background: var(--ink);
+      border: 1px solid var(--ink);
       border-radius: var(--radius-md);
-      color: #fff;
+      color: #ffffff;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -364,12 +179,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
-      transition: filter 0.15s, transform 0.1s;
+      transition: background-color 0.15s, transform 0.1s;
     }
 
     .btn-download:hover {
-      filter: brightness(1.1);
+      background: var(--accent-hover);
     }
 
     .btn-download:active {
@@ -377,32 +191,25 @@
     }
 
     .btn-download:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
       transform: none;
     }
 
     .form-hint {
-      margin-top: 14px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--ink-3);
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      line-height: 1.45;
-    }
-
-    .form-hint svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-      color: var(--accent-light);
+      align-items: center;
+      gap: 6px;
     }
 
     .spinner {
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      border-top-color: #fff;
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
       display: none;
@@ -412,53 +219,52 @@
       to { transform: rotate(360deg); }
     }
 
-    /* ── Notice / Status ── */
+    /* ── Notice ── */
     .notice {
       display: none;
       margin-top: 16px;
-      padding: 12px 16px;
+      padding: 12px 14px;
       border-radius: var(--radius-md);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       border: 1px solid;
     }
 
     .notice.error {
       background: var(--danger-bg);
-      border-color: rgba(239, 68, 68, 0.3);
-      color: #fca5a5;
+      border-color: var(--danger-border);
+      color: var(--danger);
     }
 
     .notice.info {
-      background: rgba(99, 102, 241, 0.1);
-      border-color: rgba(99, 102, 241, 0.25);
-      color: var(--accent-light);
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info);
     }
 
     /* ── Result Card ── */
     #result {
       display: none;
-      margin-top: 24px;
-      background: #0d121e;
+      margin-top: 20px;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       overflow: hidden;
-      box-shadow: var(--shadow-md);
     }
 
     .result-header {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 18px 20px;
-      background: rgba(255, 255, 255, 0.02);
+      gap: 14px;
+      padding: 16px;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
     }
 
     .result-thumb, .result-thumb-placeholder {
-      width: 64px;
-      height: 64px;
-      border-radius: var(--radius-md);
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-sm);
       flex-shrink: 0;
       border: 1px solid var(--border);
     }
@@ -468,7 +274,7 @@
     }
 
     .result-thumb-placeholder {
-      background: var(--surface);
+      background: var(--surface-subtle);
       display: grid;
       place-items: center;
     }
@@ -479,13 +285,13 @@
     }
 
     .result-title {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       margin-bottom: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      color: #fff;
+      color: var(--ink);
     }
 
     .result-sub {
@@ -495,80 +301,73 @@
     }
 
     .result-author {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 0.8rem;
+      color: var(--ink-2);
       font-weight: 500;
     }
 
     .platform-badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(99, 102, 241, 0.15);
-      color: var(--accent-light);
-      border: 1px solid rgba(99, 102, 241, 0.25);
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border: 1px solid var(--border);
     }
 
     .video-preview-wrap {
-      padding: 16px 20px 0;
+      padding: 14px 16px 0;
     }
 
     .video-preview {
       width: 100%;
       max-height: 340px;
       display: block;
-      border-radius: var(--radius-md);
-      background: #000;
+      border-radius: var(--radius-sm);
+      background: #000000;
       border: 1px solid var(--border);
     }
 
     .download-list {
-      padding: 16px 20px;
+      padding: 14px 16px;
       display: grid;
-      gap: 10px;
+      gap: 8px;
     }
 
     .download-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px 16px;
-      background: var(--bg-card);
+      padding: 12px 14px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      transition: background-color 0.15s, border-color 0.15s;
-    }
-
-    .download-item:hover {
-      background: var(--bg-card-hover);
-      border-color: rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-sm);
     }
 
     .download-item.is-primary {
-      border-color: rgba(99, 102, 241, 0.35);
-      background: rgba(99, 102, 241, 0.06);
+      border-color: var(--ink);
     }
 
     .dl-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--ink-2);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
     .download-item.is-primary .dl-icon {
-      background: rgba(99, 102, 241, 0.2);
-      color: var(--accent-light);
+      background: var(--ink);
+      color: #ffffff;
     }
 
     .dl-icon svg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
     }
 
     .dl-info {
@@ -583,9 +382,9 @@
     }
 
     .dl-label {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink);
     }
 
     .dl-badge {
@@ -593,48 +392,41 @@
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 4px;
-      background: var(--surface);
-      color: var(--text-muted);
-    }
-
-    .download-item.is-primary .dl-badge {
-      background: rgba(99, 102, 241, 0.2);
-      color: var(--accent-light);
+      background: var(--surface-subtle);
+      color: var(--ink-2);
     }
 
     .dl-desc {
       font-size: 0.78rem;
-      color: var(--text-dim);
+      color: var(--ink-3);
       margin-top: 2px;
     }
 
     .btn-dl {
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
-      color: #fff;
+      color: var(--ink);
       cursor: pointer;
       transition: background-color 0.15s, border-color 0.15s;
     }
 
     .btn-dl:hover {
-      background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: var(--surface-subtle);
     }
 
     .btn-dl.primary-btn {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
     }
 
     .btn-dl.primary-btn:hover {
@@ -646,142 +438,33 @@
       height: 14px;
     }
 
-    /* ── Footer ── */
-    footer {
-      background: #080c14;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      margin-top: auto;
-      padding: 32px 0 24px;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .footer-bottom {
-      padding-top: 20px;
-      font-size: 0.8rem;
-      display: flex;
-      justify-content: space-between;
-      color: var(--text-dim);
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* ── Responsive Mobile ── */
     @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-      }
-
-      .nav-toggle {
-        display: inline-flex;
-      }
-
-      .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        position: absolute;
-        top: 64px;
-        left: 0;
-        right: 0;
-        background: #090d16;
-        padding: 16px 20px;
-        border-bottom: 1px solid var(--border);
-        box-shadow: var(--shadow-lg);
-      }
-
       .hero {
-        padding: 32px 0 16px;
+        padding: 32px 0 20px;
       }
 
       .hero h1 {
-        font-size: 1.75rem;
+        font-size: 1.7rem;
       }
 
       .hero p {
-        font-size: 0.95rem;
+        font-size: 0.94rem;
       }
 
       .tool {
         padding: 16px;
-        border-radius: var(--radius-lg);
-      }
-
-      .platforms {
-        gap: 6px;
-        padding-bottom: 6px;
-        margin-bottom: 16px;
-      }
-
-      .platform-btn {
-        padding: 7px 14px;
-        font-size: 0.82rem;
       }
 
       .input-wrap {
         flex-direction: column;
-        gap: 10px;
-      }
-
-      .url-field {
-        padding: 0 6px 0 12px;
-      }
-
-      .url-input {
-        padding: 12px 6px;
-        font-size: 0.9rem;
       }
 
       .btn-download {
         width: 100%;
-        height: 48px;
-        font-size: 0.95rem;
-      }
-
-      .result-header {
-        padding: 14px 16px;
-        gap: 12px;
-      }
-
-      .result-thumb, .result-thumb-placeholder {
-        width: 52px;
-        height: 52px;
-      }
-
-      .result-title {
-        font-size: 0.92rem;
-      }
-
-      .download-list {
-        padding: 12px 16px;
-        gap: 8px;
-      }
-
-      .download-item {
-        padding: 10px 12px;
-        gap: 10px;
-      }
-
-      .footer-content {
-        flex-direction: column;
-        align-items: flex-start;
       }
     }
 
     @media (max-width: 480px) {
-      .container {
-        padding: 0 14px;
-      }
-
       .hero h1 {
         font-size: 1.55rem;
       }
@@ -793,14 +476,13 @@
       .btn-dl {
         width: 100%;
         justify-content: center;
-        margin-top: 6px;
+        margin-top: 4px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header / Navigation -->
   <header class="nav">
     <div class="container nav-inner">
       <a class="logo" href="index.html">
@@ -835,24 +517,17 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        <span>Pengunduh Video Cepat & HD</span>
-      </div>
-      <h1>Unduh Video Favorit Tanpa Ribet</h1>
-      <p>Simpan video TikTok, Instagram, YouTube, dan lainnya dengan cepat, gratis, dan tanpa watermark langsung ke perangkat Anda.</p>
+      <h1>Unduh Video Tanpa Ribet.</h1>
+      <p>Simpan video dari TikTok, Instagram, YouTube, X, Facebook, Threads, dan Pinterest langsung ke perangkat Anda. Cepat, bersih, tanpa watermark.</p>
     </div>
   </section>
 
-  <!-- Downloader Tool Section -->
   <main class="container">
     <div class="tool-wrapper" id="toolWrapper">
       <div class="tool" id="mainTool">
-        
-        <!-- Platform Selection Tabs -->
+
         <div class="platforms" role="group" aria-label="Pilih platform">
           <button class="platform-btn active" data-platform="tiktok">TikTok</button>
           <button class="platform-btn" data-platform="instagram">Instagram</button>
@@ -863,7 +538,6 @@
           <button class="platform-btn" data-platform="pinterest">Pinterest</button>
         </div>
 
-        <!-- URL Input & Fetch Button -->
         <div class="input-wrap">
           <div class="url-field">
             <svg class="url-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -883,7 +557,7 @@
           </div>
           <button class="btn-download" id="fetchBtn" onclick="fetchDownload()">
             <span class="spinner" id="spinner"></span>
-            <svg id="btnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <svg id="btnIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
               <circle cx="11" cy="11" r="8"/>
               <line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
@@ -892,18 +566,16 @@
         </div>
 
         <p class="form-hint">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"/>
             <path d="M12 16v-4"/>
             <path d="M12 8h.01"/>
           </svg>
-          Pastikan tautan video bersifat publik untuk proses yang lancar.
+          Pastikan tautan video bersifat publik agar dapat diproses.
         </p>
 
-        <!-- Dynamic Notice Message -->
         <div class="notice" id="notice" role="alert"></div>
 
-        <!-- Dynamic Result Card -->
         <section id="result" aria-live="polite">
           <div class="result-header">
             <div id="thumbWrap"></div>
@@ -923,7 +595,6 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-content">
@@ -937,8 +608,8 @@
           </span>
           <span class="logo-name">Zhafdor</span>
         </a>
-        <p style="font-size: 0.86rem; color: var(--text-dim);">
-          Pengunduh media sosial praktis dan ringan untuk semua kebutuhan Anda.
+        <p style="font-size: 0.85rem; color: var(--ink-3);">
+          Pengunduh video media sosial cepat dan ringan.
         </p>
       </div>
 
@@ -950,7 +621,6 @@
   </footer>
 
   <script>
-    // Tombol tempel otomatis
     async function handlePasteClick() {
       try {
         if (navigator.clipboard && navigator.clipboard.readText) {
@@ -959,7 +629,6 @@
             const input = document.getElementById('urlInput');
             input.value = text;
             input.dispatchEvent(new Event('input', { bubbles: true }));
-            // Trigger paste auto-detect platform
             input.dispatchEvent(new Event('paste', { bubbles: true }));
           }
         } else {
@@ -970,6 +639,6 @@
       }
     }
   </script>
-  <script src="app-v3.js?v=13"></script>
+  <script src="app-v3.js?v=14"></script>
 </body>
 </html>
