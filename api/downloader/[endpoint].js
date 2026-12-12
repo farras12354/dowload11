@@ -61,7 +61,16 @@ module.exports = async (req, res) => {
       }
     });
 
-    const data = await response.json();
+    const rawText = await response.text();
+    let data;
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      return res.status(502).json({
+        status: false,
+        message: `Server API sedang gangguan (${response.status}). Silakan coba lagi sebentar.`
+      });
+    }
     return res.status(response.status).json(data);
   } catch (error) {
     return res.status(500).json({
