@@ -1,15 +1,23 @@
 const http = require('http');
 const { execFile } = require('child_process');
 const { URL } = require('url');
+const fs = require('fs');
 
 const PORT = process.env.PORT || 3001;
 const API_SECRET = process.env.API_SECRET || '';
+const COOKIES_PATH = '/root/zhafdor-api/cookies.txt';
 
 function runYtDlp(targetUrl) {
   return new Promise((resolve, reject) => {
+    const args = ['-J', '--no-warnings', '--no-playlist', '--remote-components', 'ejs:github'];
+    if (fs.existsSync(COOKIES_PATH)) {
+      args.push('--cookies', COOKIES_PATH);
+    }
+    args.push(targetUrl);
+
     execFile(
       'yt-dlp',
-      ['-J', '--no-warnings', '--no-playlist', targetUrl],
+      args,
       { timeout: 25000, maxBuffer: 10 * 1024 * 1024 },
       (err, stdout, stderr) => {
         if (err) {
