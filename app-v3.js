@@ -200,7 +200,9 @@ function collectItems(data, videoTitle) {
   if (Array.isArray(d.files)) {
     d.files.forEach((f, i) => {
       const isAud = f.contentType?.includes('audio') || f.quality?.toLowerCase().includes('audio');
-      push(f.quality || `Video ${i+1}`, isAud ? 'MP3' : 'MP4', '', f.url, i === 0, isAud ? 'audio' : 'video');
+      if (!isAud) {
+        push(f.quality || `Video ${i+1}`, 'MP4', '', f.url, i === 0, 'video');
+      }
     });
   }
 
@@ -225,7 +227,6 @@ function collectItems(data, videoTitle) {
   push('Video HD',      'HD',  'Kualitas terbaik',   d.video_hd || d.videoHd || d.hd, items.length === 0, 'video');
   push('Video standar', 'MP4', 'Kualitas standar',   d.video || d.video_url || d.videoUrl || d.download || d.play || d.url, items.length === 0, 'video');
   push('Video SD',      'SD',  'Ukuran lebih hemat', d.video_sd || d.videoSd || d.sd, false, 'video');
-  push('Audio',         'MP3', 'Hanya suara',        d.audio || d.audio_url || d.musicUrl || d.mp3, false, 'audio');
 
   // 5. Khusus jika postingan memang berupa slide foto TikTok / gambar Instagram
   if (d.isPhoto && Array.isArray(d.images)) {
