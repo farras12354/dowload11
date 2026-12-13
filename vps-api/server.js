@@ -1,0 +1,147 @@
+const http = require('http');
+const { execFile } = require('child_process');
+const { URL } = require('url');
+
+const PORT = process.env.PORT || 3001;
+const API_SECRET = process.env.API_SECRET || '';
+
+function runYtDlp(targetUrl) {
+  return new Promise((resolve, reject) => {
+    execFile(
+      'yt-dlp',
+      ['-J', '--no-warnings', '--no-playlist', targetUrl],
+      { timeout: 25000, maxBuffer: 10 * 1024 * 1024 },
+      (err, stdout, stderr) => {
+        if (err) {
+          return reject(new Error(stderr?.trim() || err.message || 'Gagal mengambil info video.'));
+        }
+        try {
+          resolve(JSON.parse(stdout));
+        } catch {
+          reject(new Error('Output yt-dlp tidak valid.'));
+        }
+      }
+    );
+  });
+}
+
+function formatResponse(info, endpoint) {
+  const title = info.title || 'Video';
+  const thumbnail = info.thumbnail || '';
+  const author = info.uploader || info.channel || info.uploader_id || '';
+  const formats = Array.isArray(info.formats) ? info.formats : [];
+
+  // Format khusus YouTube: daftar pilihan kualitas (MP4 & Audio)
+  if (endpoint === 'youtube-download') {
+    const files = [];
+
+    // Video + Audio langsung (progressive MP4)
+    const videoFormats = formats
+      .filter(f => f.vcodec !== 'none' && f.acodec !== 'none' && f.url && f.ext === 'mp4')
+      .sort((a, b) => (b.height || 0) - (a.height || 0));
+
+    for (const f of videoFormats) {
+      const q = f.height ? `${f.height}p` : (f.format_note || 'MP4');
+      if (!files.some(x => x.quality === q)) {
+        files.push({
+          quality: q,
+          contentType: 'video/mp4',
+          url: f.url
+        });
+      }
+    }
+
+    // Audio MP3 / M4A terbaik
+    const audioFormat = formats
+      .filter(f => f.vcodec === 'none' && f.acodec !== 'none' && f.url)
+      .sort((a, b) => (b.abr || 0) - (a.abr || 0))[0];
+
+    if (audioFormat) {
+      files.push({
+        quality: 'Audio',
+        contentType: 'audio/mp4',
+        url: audioFormat.url
+      });
+    }
+
+    return {
+      status: true,
+      data: { title, thumbnail, author, files }
+    };
+  }
+
+  // Format umum (TikTok, Instagram, Twitter, Facebook, Threads, Pinterest)
+  const mp4Formats = formats
+    .filter(f => f.vcodec !== 'none' && f.acodec !== 'none' && f.url)
+    .sort((a, b) => (b.height || 0) - (a.height || 0));
+
+  const bestVideo = mp4Formats[0]?.url || info.url || '';
+  const sdVideo = mp4Formats.length > 1 ? mp4Formats[mp4Formats.length - 1].url : '';
+  const bestAudio = formats
+    .filter(f => f.vcodec === 'none' && f.acodec !== 'none' && f.url)
+    .sort((a, b) => (b.abr || 0) - (a.abr || 0))[0]?.url || '';
+
+  return {
+    status: true,
+    data: {
+      title,
+      thumbnail,
+      author,
+      video_hd: bestVideo,
+      video: bestVideo,
+      video_sd: sdVideo,
+      audio: bestAudio
+    }
+  };
+}
+
+const server = http.createServer(async (req, res) => {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(200);
+    return res.end();
+  }
+
+  // Cek secret jika disetel
+  if (API_SECRET) {
+    const auth = req.headers.authorization || '';
+    if (auth !== `Bearer ${API_SECRET}`) {
+      res.writeHead(401);
+      return res.end(JSON.stringify({ status: false, message: 'Unauthorized' }));
+    }
+  }
+
+  const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
+  const match = parsedUrl.pathname.match(/^\/api\/downloader\/([^/]+)$/);
+
+  if (!match) {
+    res.writeHead(404);
+    return res.end(JSON.stringify({ status: false, message: 'Endpoint tidak ditemukan.' }));
+  }
+
+  const endpoint = match[1];
+  const targetUrl = parsedUrl.searchParams.get('url');
+
+  if (!targetUrl) {
+    res.writeHead(400);
+    return res.end(JSON.stringify({ status: false, message: 'Parameter url wajib diisi.' }));
+  }
+
+  try {
+    const info = await runYtDlp(targetUrl);
+    const result = formatResponse(info, endpoint);
+    res.writeHead(200);
+    res.end(JSON.stringify(result));
+  } catch (err) {
+    res.writeHead(500);
+    res.end(JSON.stringify({ status: false, message: err.message }));
+  }
+});
+
+server.listen(PORT, () => {
+  console.log(`Zhafdor VPS API berjalan di http://localhost:${PORT}`);
+});

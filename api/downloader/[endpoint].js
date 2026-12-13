@@ -63,9 +63,23 @@ module.exports = async (req, res) => {
     return res.status(400).json({ status: false, message: 'Parameter endpoint dan url wajib diisi.' });
   }
 
-  const apiKey = process.env.JAGOAN_API_KEY;
+  const vpsApiUrl = process.env.VPS_API_URL || 'http://172.93.101.78:20141';
 
-  // 1. Coba Jagoan Project dulu (timeout 7 detik agar tidak menunggu lama jika down)
+  // 1. Utamakan API sendiri di VPS (yt-dlp)
+  try {
+    const vpsRes = await fetch(`${vpsApiUrl}/api/downloader/${endpoint}?url=${encodeURIComponent(targetUrl)}`, {
+      signal: AbortSignal.timeout(20000)
+    });
+    const vpsData = await vpsRes.json();
+    if (vpsRes.ok && vpsData && vpsData.status) {
+      return res.status(200).json(vpsData);
+    }
+  } catch {
+    // Lanjut ke fallback jika VPS timeout
+  }
+
+  // 2. Fallback ke Jagoan Project jika tersedia
+  const apiKey = process.env.JAGOAN_API_KEY;
   if (apiKey) {
     try {
       const apiUrl = `https://api.jagoanproject.com/api/downloader/${endpoint}?url=${encodeURIComponent(targetUrl)}`;
@@ -83,11 +97,11 @@ module.exports = async (req, res) => {
         return res.status(response.status).json(data);
       }
     } catch {
-      // Lanjut ke fallback jika Jagoan Project timeout / 502 / 522
+      // Lanjut ke fallback TikWM
     }
   }
 
-  // 2. Fallback otomatis untuk TikTok via TikWM
+  // 3. Fallback otomatis untuk TikTok via TikWM
   if (endpoint === 'tiktok') {
     try {
       const fallbackData = await fetchTikWmFallback(targetUrl);
@@ -102,6 +116,6 @@ module.exports = async (req, res) => {
 
   return res.status(502).json({
     status: false,
-    message: 'Server API pusat (Jagoan Project) sedang gangguan. Untuk sementara TikTok tetap bisa digunakan.'
+    message: 'Gagal mengambil video. Pastikan tautan valid dan bersifat publik.'
   });
 };

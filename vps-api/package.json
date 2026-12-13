@@ -1,0 +1,9 @@
+{
+  "name": "zhafdor-vps-api",
+  "version": "1.0.0",
+  "description": "Self-hosted video downloader API using yt-dlp",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
