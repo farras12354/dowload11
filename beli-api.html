@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhafdor — Beli API Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    body {
+      background-color: #f4f4f0;
+      background-image: radial-gradient(#d8d8d2 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 36px 0 56px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--ink);
+    }
+
+    .plan-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      margin-bottom: 8px;
+    }
+
+    .plan-price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .plan-period {
+      font-size: 0.82rem;
+      color: var(--ink-3);
+      margin-bottom: 18px;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .plan-features li {
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-features svg {
+      width: 15px;
+      height: 15px;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .btn-buy {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .btn-buy:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .price-card.featured .btn-buy {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .price-card.featured .btn-buy:hover {
+      background: var(--accent-hover);
+    }
+
+    @media (max-width: 768px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        margin: 24px 0 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v11"/>
+            <path d="m8 10 4 4 4-4"/>
+            <path d="M4 19h16"/>
+          </svg>
+        </span>
+        <span class="logo-name">Zhafdor</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" x2="20" y1="12" y2="12"/>
+          <line x1="4" x2="20" y1="6" y2="6"/>
+          <line x1="4" x2="20" y1="18" y2="18"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;">
+          <line x1="18" x2="6" y1="6" y2="18"/>
+          <line x1="6" x2="18" y1="6" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="index.html">Downloader</a>
+        <a href="platform.html">Platform</a>
+        <a href="cara-pakai.html">Cara Pakai</a>
+        <a href="faq.html">FAQ</a>
+        <a href="beli-api.html" class="active">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-badge">API Downloader</span>
+      <h1>Pilih Paket API Key</h1>
+      <p>Akses API downloader cepat untuk website, bot WhatsApp, atau aplikasi Anda.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div>
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">Rp 25.000</div>
+          <div class="plan-period">per bulan</div>
+          <ul class="plan-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>30 request / menit</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>7 Platform (TikTok, YT, IG, dll)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>1 API Key aktif</li>
+          </ul>
+        </div>
+        <a class="btn-buy" href="https://wa.me/?text=Halo%20Admin%20Zhafdor%2C%20saya%20mau%20beli%20Paket%20API%20Starter%20(Rp%2025.000)" target="_blank" rel="noopener">Beli Paket</a>
+      </div>
+
+      <div class="price-card featured">
+        <div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">Rp 50.000</div>
+          <div class="plan-period">per bulan</div>
+          <ul class="plan-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>100 request / menit</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>7 Platform (TikTok, YT, IG, dll)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Prioritas server & support</li>
+          </ul>
+        </div>
+        <a class="btn-buy" href="https://wa.me/?text=Halo%20Admin%20Zhafdor%2C%20saya%20mau%20beli%20Paket%20API%20Pro%20(Rp%2050.000)" target="_blank" rel="noopener">Beli Paket</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="plan-name">Business</div>
+          <div class="plan-price">Rp 100.000</div>
+          <div class="plan-period">per bulan</div>
+          <ul class="plan-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>300 request / menit</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>7 Platform (TikTok, YT, IG, dll)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Cocok untuk web traffic tinggi</li>
+          </ul>
+        </div>
+        <a class="btn-buy" href="https://wa.me/?text=Halo%20Admin%20Zhafdor%2C%20saya%20mau%20beli%20Paket%20API%20Business%20(Rp%20100.000)" target="_blank" rel="noopener">Beli Paket</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>&copy; 2026 Zhafdor</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app-v3.js?v=18"></script>
+</body>
+</html>
