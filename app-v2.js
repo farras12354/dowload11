@@ -396,6 +396,10 @@ async function startDirectDownload(btn, url, title, ext, isRepeat = false) {
   const a = document.createElement('a');
   a.href = targetUrl;
   a.download = finalFilename;
+  if (isDirect) {
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
   a.style.display = 'none';
   document.body.appendChild(a);
   a.click();
