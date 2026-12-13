@@ -224,10 +224,9 @@
   <div class="center-tabs">
     <div class="container" style="display:flex;gap:6px;">
       <button class="ctab active" onclick="switchTab('home', this)">1. Beranda</button>
-      <button class="ctab" onclick="switchTab('market', this)">2. API Marketplace</button>
-      <button class="ctab" onclick="switchTab('docs', this)">3. Dokumentasi API</button>
-      <button class="ctab" onclick="switchTab('dash', this)">4. Dashboard</button>
-      <button class="ctab" onclick="switchTab('pricing', this)">5. Pricing</button>
+      <button class="ctab" onclick="switchTab('docs', this)">2. Dokumentasi API</button>
+      <button class="ctab" onclick="switchTab('dash', this)">3. Dashboard</button>
+      <button class="ctab" onclick="switchTab('pricing', this)">4. Pricing</button>
     </div>
   </div>
 
@@ -239,7 +238,7 @@
         <h1>ZHAFF API CENTER</h1>
         <p>Satu gerbang API cepat dan ringan untuk kebutuhan Downloader Media Sosial, AI, Image, Video, dan Developer Tools.</p>
         <div class="btn-row">
-          <button class="btn-primary" onclick="switchTabById('market')">Jelajahi API Marketplace</button>
+          <button class="btn-primary" onclick="switchTabById('pricing')">Lihat Paket &amp; Beli API</button>
           <button class="btn-outline" onclick="switchTabById('docs')">Lihat Dokumentasi</button>
         </div>
       </div>
@@ -260,69 +259,7 @@
       </div>
     </section>
 
-    <!-- 2. API MARKETPLACE -->
-    <section class="tab-panel" id="tab-market">
-      <div class="filter-row">
-        <button class="f-pill active" onclick="filterMarket('all', this)">Semua</button>
-        <button class="f-pill" onclick="filterMarket('downloader', this)">Downloader</button>
-        <button class="f-pill" onclick="filterMarket('ai', this)">AI</button>
-        <button class="f-pill" onclick="filterMarket('media', this)">Image &amp; Video</button>
-        <button class="f-pill" onclick="filterMarket('tools', this)">Tools</button>
-      </div>
-
-      <div class="grid-auto" id="marketGrid">
-        <div class="box" data-cat="downloader">
-          <div class="plan-name">Downloader</div>
-          <h3>TikTok API</h3>
-          <p style="margin-bottom:14px;">Unduh video TikTok HD tanpa watermark &amp; slide foto.</p>
-          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="openCheckout('API TikTok', 'Rp 15.000', 'Starter', 'tiktok')">Beli — Rp 15.000</button>
-        </div>
-        <div class="box" data-cat="downloader">
-          <div class="plan-name">Downloader</div>
-          <h3>YouTube API</h3>
-          <p style="margin-bottom:14px;">Ambil link video YouTube &amp; Shorts MP4 berbagai resolusi.</p>
-          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="openCheckout('API YouTube', 'Rp 15.000', 'Starter', 'youtube-download')">Beli — Rp 15.000</button>
-        </div>
-        <div class="box" data-cat="downloader">
-          <div class="plan-name">Downloader</div>
-          <h3>Instagram API</h3>
-          <p style="margin-bottom:14px;">Unduh Reels, video feed, dan carousel Instagram.</p>
-          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="openCheckout('API Instagram', 'Rp 15.000', 'Starter', 'instagram')">Beli — Rp 15.000</button>
-        </div>
-        <div class="box" data-cat="downloader">
-          <div class="plan-name">Downloader</div>
-          <h3>Twitter / X API</h3>
-          <p style="margin-bottom:14px;">Unduh video &amp; GIF dari tautan X/Twitter.</p>
-          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="openCheckout('API Twitter / X', 'Rp 15.000', 'Starter', 'twitter')">Beli — Rp 15.000</button>
-        </div>
-        <div class="box" data-cat="downloader">
-          <div class="plan-name">Downloader</div>
-          <h3>Facebook &amp; Threads API</h3>
-          <p style="margin-bottom:14px;">Unduh video publik FB Watch, Reels, dan Threads.</p>
-          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="openCheckout('API Facebook', 'Rp 15.000', 'Starter', 'facebook')">Beli — Rp 15.000</button>
-        </div>
-        <div class="box" data-cat="ai">
-          <div class="plan-name">AI</div>
-          <h3>AI Text &amp; Chat API</h3>
-          <p style="margin-bottom:14px;">Endpoint ringkasan teks &amp; asisten AI cepat.</p>
-          <button class="btn-outline" style="width:100%;justify-content:center;" onclick="openCheckout('API AI Text', 'Rp 25.000', 'Starter', 'all')">Beli — Rp 25.000</button>
-        </div>
-        <div class="box" data-cat="media">
-          <div class="plan-name">Image &amp; Video</div>
-          <h3>Media Converter API</h3>
-          <p style="margin-bottom:14px;">Ekstrak thumbnail &amp; metadata video otomatis.</p>
-          <button class="btn-outline" style="width:100%;justify-content:center;" onclick="openCheckout('Media Converter API', 'Rp 25.000', 'Starter', 'all')">Beli — Rp 25.000</button>
-        </div>
-        <div class="box" data-cat="tools">
-          <div class="plan-name">Tools</div>
-          <h3>URL Metadata API</h3>
-          <p style="margin-bottom:14px;">Ambil informasi link sosial media secara instan.</p>
-          <button class="btn-outline" style="width:100%;justify-content:center;" onclick="openCheckout('URL Metadata API', 'Rp 15.000', 'Starter', 'all')">Beli — Rp 15.000</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. DOKUMENTASI API -->
+    <!-- 2. DOKUMENTASI API -->
     <section class="tab-panel" id="tab-docs">
       <div class="box" style="margin-bottom:16px;">
         <h3>Base URL &amp; Autentikasi</h3>
@@ -518,17 +455,9 @@
     }
 
     function switchTabById(name) {
-      const idx = { home: 0, market: 1, docs: 2, dash: 3, pricing: 4 }[name] || 0;
+      const idx = { home: 0, docs: 1, dash: 2, pricing: 3 }[name] || 0;
       const btn = document.querySelectorAll('.ctab')[idx];
       switchTab(name, btn);
-    }
-
-    function filterMarket(cat, btn) {
-      document.querySelectorAll('.f-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('#marketGrid .box').forEach(card => {
-        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
-      });
     }
 
     let _selectedPlan = { title: '', price: '', plan: 'Starter', platform: 'all' };
