@@ -69,7 +69,7 @@ function validateApiKey(req, parsedUrl) {
 
 function runYtDlp(targetUrl) {
   return new Promise((resolve, reject) => {
-    const args = ['-J', '--no-warnings', '--no-playlist', '--remote-components', 'ejs:github'];
+    const args = ['-J', '--no-warnings', '--no-playlist', '--socket-timeout', '5', '--no-check-certificates', '--remote-components', 'ejs:github'];
     if (fs.existsSync(COOKIES_PATH)) {
       args.push('--cookies', COOKIES_PATH);
     }
