@@ -179,6 +179,46 @@ const server = http.createServer(async (req, res) => {
     return res.end(JSON.stringify({ status: true, service: 'Zhafdor Downloader API', version: '1.0.0' }));
   }
 
+  // Endpoint buat API Key baru setelah pembayaran
+  if (parsedUrl.pathname === '/api/order' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const { name, plan, platform } = JSON.parse(body || '{}');
+        const crypto = require('crypto');
+        const newKey = 'zhaf_' + crypto.randomBytes(8).toString('hex');
+        const expires = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        const rateLimit = plan === 'Business' ? 300 : plan === 'Pro' ? 100 : 30;
+
+        const keys = loadKeys();
+        keys.push({
+          key: newKey,
+          name: String(name || 'Pembeli').slice(0, 40),
+          plan: String(plan || 'Starter'),
+          platform: String(platform || 'all'),
+          active: true,
+          rateLimitPerMin: rateLimit,
+          expiresAt: expires
+        });
+        fs.writeFileSync(KEYS_PATH, JSON.stringify({ keys }, null, 2));
+
+        res.writeHead(200);
+        res.end(JSON.stringify({
+          status: true,
+          apiKey: newKey,
+          platform: platform || 'all',
+          expiresAt: expires,
+          rateLimitPerMin: rateLimit
+        }));
+      } catch (e) {
+        res.writeHead(400);
+        res.end(JSON.stringify({ status: false, message: 'Gagal membuat API Key.' }));
+      }
+    });
+    return;
+  }
+
   // Endpoint stream download (termasuk googlevideo.com dengan Content-Disposition: attachment)
   if (parsedUrl.pathname === '/api/download') {
     const fileUrl = parsedUrl.searchParams.get('url');

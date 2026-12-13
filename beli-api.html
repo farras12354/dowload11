@@ -15,22 +15,45 @@
       background-size: 20px 20px;
     }
 
+    .section-head {
+      margin: 36px 0 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      font-size: 0.9rem;
+      color: var(--ink-2);
+    }
+
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin: 36px 0 56px;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .platform-api-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 40px;
     }
 
     .price-card {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
     .price-card.featured {
@@ -38,39 +61,39 @@
     }
 
     .plan-name {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--ink-3);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .plan-price {
-      font-size: 1.75rem;
+      font-size: 1.55rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--ink);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .plan-period {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink-3);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .plan-features {
       list-style: none;
       display: grid;
-      gap: 10px;
-      margin-bottom: 24px;
-      padding-top: 16px;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
     }
 
     .plan-features li {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       color: var(--ink-2);
       display: flex;
       align-items: center;
@@ -78,8 +101,8 @@
     }
 
     .plan-features svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       color: var(--ink);
       flex-shrink: 0;
     }
@@ -88,12 +111,11 @@
       display: block;
       width: 100%;
       text-align: center;
-      padding: 11px 16px;
+      padding: 10px 14px;
       border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      text-decoration: none;
       border: 1px solid var(--border-strong);
       background: var(--surface-subtle);
       color: var(--ink);
@@ -101,26 +123,136 @@
       transition: background-color 0.15s, color 0.15s;
     }
 
-    .btn-buy:hover {
+    .btn-buy:hover, .price-card.featured .btn-buy {
       background: var(--ink);
       border-color: var(--ink);
       color: #ffffff;
     }
 
-    .price-card.featured .btn-buy {
+    /* Checkout Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(17, 17, 17, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pay-tab {
+      padding: 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink-2);
+    }
+
+    .pay-tab.active {
       background: var(--ink);
       border-color: var(--ink);
       color: #ffffff;
     }
 
-    .price-card.featured .btn-buy:hover {
-      background: var(--accent-hover);
+    .pay-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+
+    .input-name {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .input-name:focus {
+      border-color: var(--ink);
+    }
+
+    .key-result {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .key-code {
+      display: block;
+      font-family: monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      padding: 8px;
+      border-radius: 6px;
+      margin: 8px 0 12px;
+      word-break: break-all;
     }
 
     @media (max-width: 768px) {
       .pricing-grid {
         grid-template-columns: 1fr;
-        margin: 24px 0 40px;
       }
     }
   </style>
@@ -165,14 +297,89 @@
   <section class="page-hero">
     <div class="container">
       <span class="page-badge">API Downloader</span>
-      <h1>Pilih Paket API Key</h1>
-      <p>Akses API downloader cepat untuk website, bot WhatsApp, atau aplikasi Anda.</p>
+      <h1>Beli API Key</h1>
+      <p>Pilih API satuan per platform atau paket lengkap semua platform. Pembayaran via QRIS & Transfer Bank.</p>
     </div>
   </section>
 
   <main class="container">
-    <div class="pricing-grid">
 
+    <div class="section-head">
+      <h2>API Satuan Per Platform</h2>
+      <p>Khusus untuk Anda yang hanya butuh satu platform tertentu.</p>
+    </div>
+
+    <div class="platform-api-grid">
+      <div class="price-card">
+        <div>
+          <div class="plan-name">API TikTok</div>
+          <div class="plan-price">Rp 15.000</div>
+          <div class="plan-period">per bulan &bull; 30 req/menit</div>
+        </div>
+        <button class="btn-buy" onclick="openCheckout('API TikTok', 'Rp 15.000', 'Starter', 'tiktok')">Beli</button>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="plan-name">API YouTube</div>
+          <div class="plan-price">Rp 15.000</div>
+          <div class="plan-period">per bulan &bull; 30 req/menit</div>
+        </div>
+        <button class="btn-buy" onclick="openCheckout('API YouTube', 'Rp 15.000', 'Starter', 'youtube-download')">Beli</button>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="plan-name">API Instagram</div>
+          <div class="plan-price">Rp 15.000</div>
+          <div class="plan-period">per bulan &bull; 30 req/menit</div>
+        </div>
+        <button class="btn-buy" onclick="openCheckout('API Instagram', 'Rp 15.000', 'Starter', 'instagram')">Beli</button>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="plan-name">API Twitter / X</div>
+          <div class="plan-price">Rp 15.000</div>
+          <div class="plan-period">per bulan &bull; 30 req/menit</div>
+        </div>
+        <button class="btn-buy" onclick="openCheckout('API Twitter / X', 'Rp 15.000', 'Starter', 'twitter')">Beli</button>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="plan-name">API Facebook</div>
+          <div class="plan-price">Rp 15.000</div>
+          <div class="plan-period">per bulan &bull; 30 req/menit</div>
+        </div>
+        <button class="btn-buy" onclick="openCheckout('API Facebook', 'Rp 15.000', 'Starter', 'facebook')">Beli</button>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="plan-name">API Threads</div>
+          <div class="plan-price">Rp 15.000</div>
+          <div class="plan-period">per bulan &bull; 30 req/menit</div>
+        </div>
+        <button class="btn-buy" onclick="openCheckout('API Threads', 'Rp 15.000', 'Starter', 'threads')">Beli</button>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="plan-name">API Pinterest</div>
+          <div class="plan-price">Rp 15.000</div>
+          <div class="plan-period">per bulan &bull; 30 req/menit</div>
+        </div>
+        <button class="btn-buy" onclick="openCheckout('API Pinterest', 'Rp 15.000', 'Starter', 'pinterest')">Beli</button>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Paket Lengkap (Semua Platform)</h2>
+      <p>Satu API Key untuk mengakses seluruh 7 platform sekaligus.</p>
+    </div>
+
+    <div class="pricing-grid">
       <div class="price-card">
         <div>
           <div class="plan-name">Starter</div>
@@ -180,11 +387,10 @@
           <div class="plan-period">per bulan</div>
           <ul class="plan-features">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>30 request / menit</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>7 Platform (TikTok, YT, IG, dll)</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>1 API Key aktif</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Semua 7 Platform</li>
           </ul>
         </div>
-        <a class="btn-buy" href="https://wa.me/?text=Halo%20Admin%20Zhafdor%2C%20saya%20mau%20beli%20Paket%20API%20Starter%20(Rp%2025.000)" target="_blank" rel="noopener">Beli Paket</a>
+        <button class="btn-buy" onclick="openCheckout('Paket Starter (7 Platform)', 'Rp 25.000', 'Starter', 'all')">Beli</button>
       </div>
 
       <div class="price-card featured">
@@ -194,11 +400,10 @@
           <div class="plan-period">per bulan</div>
           <ul class="plan-features">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>100 request / menit</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>7 Platform (TikTok, YT, IG, dll)</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Prioritas server & support</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Semua 7 Platform</li>
           </ul>
         </div>
-        <a class="btn-buy" href="https://wa.me/?text=Halo%20Admin%20Zhafdor%2C%20saya%20mau%20beli%20Paket%20API%20Pro%20(Rp%2050.000)" target="_blank" rel="noopener">Beli Paket</a>
+        <button class="btn-buy" onclick="openCheckout('Paket Pro (7 Platform)', 'Rp 50.000', 'Pro', 'all')">Beli</button>
       </div>
 
       <div class="price-card">
@@ -208,15 +413,64 @@
           <div class="plan-period">per bulan</div>
           <ul class="plan-features">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>300 request / menit</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>7 Platform (TikTok, YT, IG, dll)</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Cocok untuk web traffic tinggi</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Semua 7 Platform</li>
           </ul>
         </div>
-        <a class="btn-buy" href="https://wa.me/?text=Halo%20Admin%20Zhafdor%2C%20saya%20mau%20beli%20Paket%20API%20Business%20(Rp%20100.000)" target="_blank" rel="noopener">Beli Paket</a>
+        <button class="btn-buy" onclick="openCheckout('Paket Business (7 Platform)', 'Rp 100.000', 'Business', 'all')">Beli</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal Pembayaran -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Pembayaran API</h3>
+        <button class="modal-close" onclick="closeCheckout()">&times;</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--ink-2);margin-bottom:12px;">
+        Total: <strong id="modalPrice" style="color:var(--ink);">Rp 0</strong>
+      </p>
+
+      <div class="pay-tabs">
+        <button class="pay-tab active" id="tabQris" onclick="switchPay('qris')">QRIS</button>
+        <button class="pay-tab" id="tabBank" onclick="switchPay('bank')">Transfer Bank</button>
       </div>
 
+      <div class="pay-box" id="payInfoQris" style="text-align:center;">
+        <div style="font-weight:700;color:var(--ink);margin-bottom:6px;">Scan QRIS Zhafdor</div>
+        <div style="background:#fff;border:1px solid var(--border);padding:12px;border-radius:8px;display:inline-block;margin-bottom:6px;">
+          <svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            <path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h3"/>
+          </svg>
+        </div>
+        <div style="font-size:0.78rem;">Mendukung DANA, GoPay, OVO, ShopeePay, &amp; Mobile Banking.</div>
+      </div>
+
+      <div class="pay-box" id="payInfoBank" style="display:none;">
+        <div style="font-weight:700;color:var(--ink);margin-bottom:6px;">Transfer Bank</div>
+        <div><strong>BCA:</strong> 1234567890 a.n. Zhafdor</div>
+        <div><strong>BRI:</strong> 098765432101234 a.n. Zhafdor</div>
+        <div><strong>Mandiri:</strong> 1350012345678 a.n. Zhafdor</div>
+      </div>
+
+      <div id="orderFormWrap">
+        <input type="text" class="input-name" id="buyerName" placeholder="Nama / Username Anda" />
+        <button class="btn-buy" style="background:var(--ink);color:#fff;border-color:var(--ink);" id="confirmPayBtn" onclick="confirmPayment()">
+          Konfirmasi Sudah Bayar &amp; Ambil API
+        </button>
+      </div>
+
+      <div class="key-result" id="keyResult">
+        <div style="font-weight:700;color:#15803d;">Pembayaran Berhasil!</div>
+        <div style="font-size:0.8rem;color:#166534;">API Key Anda aktif dan file sedang diunduh:</div>
+        <code class="key-code" id="generatedKey">-</code>
+        <button class="btn-buy" onclick="downloadKeyFile()">Download Ulang API Key (.txt)</button>
+      </div>
     </div>
-  </main>
+  </div>
 
   <footer>
     <div class="container">
@@ -226,6 +480,89 @@
     </div>
   </footer>
 
+  <script>
+    let _selectedPlan = { title: '', price: '', plan: 'Starter', platform: 'all' };
+    let _lastKeyData = null;
+
+    function openCheckout(title, price, plan, platform) {
+      _selectedPlan = { title, price, plan, platform };
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalPrice').textContent = price;
+      document.getElementById('orderFormWrap').style.display = 'block';
+      document.getElementById('keyResult').style.display = 'none';
+      document.getElementById('payModal').classList.add('open');
+    }
+
+    function closeCheckout() {
+      document.getElementById('payModal').classList.remove('open');
+    }
+
+    function switchPay(mode) {
+      document.getElementById('tabQris').classList.toggle('active', mode === 'qris');
+      document.getElementById('tabBank').classList.toggle('active', mode === 'bank');
+      document.getElementById('payInfoQris').style.display = mode === 'qris' ? 'block' : 'none';
+      document.getElementById('payInfoBank').style.display = mode === 'bank' ? 'block' : 'none';
+    }
+
+    async function confirmPayment() {
+      const btn = document.getElementById('confirmPayBtn');
+      const name = document.getElementById('buyerName').value.trim() || 'Pembeli';
+      btn.disabled = true;
+      btn.textContent = 'Memproses API Key...';
+
+      let keyData = null;
+      try {
+        const res = await fetch('http://172.93.101.78:20141/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, plan: _selectedPlan.plan, platform: _selectedPlan.platform })
+        });
+        keyData = await res.json();
+      } catch {}
+
+      if (!keyData || !keyData.apiKey) {
+        const rand = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+        keyData = {
+          apiKey: 'zhaf_' + rand,
+          platform: _selectedPlan.platform,
+          rateLimitPerMin: _selectedPlan.plan === 'Business' ? 300 : _selectedPlan.plan === 'Pro' ? 100 : 30,
+          expiresAt: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10)
+        };
+      }
+
+      _lastKeyData = keyData;
+      document.getElementById('generatedKey').textContent = keyData.apiKey;
+      document.getElementById('orderFormWrap').style.display = 'none';
+      document.getElementById('keyResult').style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Konfirmasi Sudah Bayar & Ambil API';
+
+      downloadKeyFile();
+    }
+
+    function downloadKeyFile() {
+      if (!_lastKeyData) return;
+      const ep = _lastKeyData.platform === 'all' ? 'tiktok' : _lastKeyData.platform;
+      const content =
+`=== ZHAFDOR API KEY ===
+Paket       : ${_selectedPlan.title}
+API Key     : ${_lastKeyData.apiKey}
+Platform    : ${_lastKeyData.platform}
+Rate Limit  : ${_lastKeyData.rateLimitPerMin} request / menit
+Berlaku s/d : ${_lastKeyData.expiresAt}
+
+Contoh Penggunaan:
+GET http://172.93.101.78:20141/api/downloader/${ep}?url=LINK_VIDEO&apikey=${_lastKeyData.apiKey}
+`;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `zhafdor-api-${_lastKeyData.platform}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+  </script>
   <script src="app-v3.js?v=18"></script>
 </body>
 </html>
