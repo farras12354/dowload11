@@ -223,10 +223,10 @@ function collectItems(data, videoTitle) {
   const meta = d.result?.metadata || d.metadata;
   if (meta && !media) push('Video', 'MP4', 'Kualitas asli', meta.videoUrl || meta.video_url, true, 'video');
 
-  // 4. Standar fallback video
-  push('Video HD',      'HD',  'Kualitas terbaik',   d.video_hd || d.videoHd || d.hd, items.length === 0, 'video');
-  push('Video standar', 'MP4', 'Kualitas standar',   d.video || d.video_url || d.videoUrl || d.download || d.play || d.url, items.length === 0, 'video');
-  push('Video SD',      'SD',  'Ukuran lebih hemat', d.video_sd || d.videoSd || d.sd, false, 'video');
+  // 4. Standar fallback video (hanya jika belum ada pilihan resolusi)
+  if (items.length === 0) {
+    push('Video HD', 'HD', 'Kualitas terbaik', d.video_hd || d.videoHd || d.hd || d.video || d.video_url || d.videoUrl || d.download || d.play || d.url, true, 'video');
+  }
 
   // 5. Khusus jika postingan memang berupa slide foto TikTok / gambar Instagram
   if (d.isPhoto && Array.isArray(d.images)) {
