@@ -63,6 +63,16 @@ module.exports = async (req, res) => {
     return res.status(400).json({ status: false, message: 'Parameter endpoint dan url wajib diisi.' });
   }
 
+  // 0. Khusus TikTok: gunakan TikWM dulu karena super cepat (< 1 detik)
+  if (endpoint === 'tiktok') {
+    try {
+      const fastTikTok = await fetchTikWmFallback(targetUrl);
+      return res.status(200).json(fastTikTok);
+    } catch {
+      // Lanjut ke VPS API jika TikWM gagal
+    }
+  }
+
   const vpsApiUrl = process.env.VPS_API_URL || 'http://172.93.101.78:20141';
 
   // 1. Utamakan API sendiri di VPS (yt-dlp)

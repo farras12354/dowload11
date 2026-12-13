@@ -6,6 +6,8 @@ const fs = require('fs');
 const PORT = process.env.PORT || 3001;
 const API_SECRET = process.env.API_SECRET || '';
 const COOKIES_PATH = '/root/zhafdor-api/cookies.txt';
+const _cache = new Map();
+const CACHE_TTL = 5 * 60 * 1000; // 5 menit
 
 function runYtDlp(targetUrl) {
   return new Promise((resolve, reject) => {
@@ -139,9 +141,17 @@ const server = http.createServer(async (req, res) => {
     return res.end(JSON.stringify({ status: false, message: 'Parameter url wajib diisi.' }));
   }
 
+  const cacheKey = `${endpoint}:${targetUrl}`;
+  const cached = _cache.get(cacheKey);
+  if (cached && Date.now() - cached.time < CACHE_TTL) {
+    res.writeHead(200);
+    return res.end(JSON.stringify(cached.data));
+  }
+
   try {
     const info = await runYtDlp(targetUrl);
     const result = formatResponse(info, endpoint);
+    _cache.set(cacheKey, { data: result, time: Date.now() });
     res.writeHead(200);
     res.end(JSON.stringify(result));
   } catch (err) {
