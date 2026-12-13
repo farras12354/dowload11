@@ -11,7 +11,7 @@
       "key": "zhaf_demo_pembeli_01",
       "name": "Gratis (Publik)",
       "active": true,
-      "rateLimitPerHour": 15,
+      "rateLimitPerHour": 50,
       "expiresAt": "2027-12-31"
     }
   ]

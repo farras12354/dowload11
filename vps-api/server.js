@@ -201,6 +201,7 @@ const server = http.createServer(async (req, res) => {
         const crypto = require('crypto');
         const newKey = 'zhaf_' + crypto.randomBytes(8).toString('hex');
         const expires = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        const isFree = plan === 'Gratis';
         const rateLimit = plan === 'Business' ? 300 : plan === 'Pro' ? 100 : 30;
 
         const keys = loadKeys();
@@ -210,7 +211,7 @@ const server = http.createServer(async (req, res) => {
           plan: String(plan || 'Starter'),
           platform: String(platform || 'all'),
           active: true,
-          rateLimitPerMin: rateLimit,
+          ...(isFree ? { rateLimitPerHour: 50 } : { rateLimitPerMin: rateLimit }),
           expiresAt: expires
         });
         fs.writeFileSync(KEYS_PATH, JSON.stringify({ keys }, null, 2));

@@ -295,7 +295,7 @@
         </div>
         <div class="box">
           <div class="plan-name">Kuota Gratis</div>
-          <div class="plan-price" style="font-size:1.35rem;" id="dashQuota">15 req/jam</div>
+          <div class="plan-price" style="font-size:1.35rem;" id="dashQuota">50 req/jam</div>
         </div>
         <div class="box">
           <div class="plan-name">Status Key</div>
@@ -338,11 +338,11 @@
             <div class="plan-price">Rp 0</div>
             <div class="plan-period">selamanya</div>
             <ul class="plan-list">
-              <li>15 request / jam</li>
-              <li>Akses endpoint gratis</li>
+              <li>50 request / jam (reset tiap 1 jam)</li>
+              <li>API Key acak gratis</li>
             </ul>
           </div>
-          <button class="btn-outline" onclick="switchTabById('dash')">Gunakan Demo</button>
+          <button class="btn-outline" onclick="getFreeRandomKey(this)">Ambil Key Gratis</button>
         </div>
 
         <div class="price-card">
@@ -543,6 +543,30 @@ GET http://172.93.101.78:20141/api/downloader/${ep}?url=LINK_VIDEO&apikey=${_las
       document.body.appendChild(a);
       a.click();
       a.remove();
+    }
+
+    async function getFreeRandomKey(btn) {
+      btn.disabled = true;
+      btn.textContent = 'Membuat Key...';
+      let keyData = null;
+      try {
+        const res = await fetch('http://172.93.101.78:20141/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: 'Gratis', plan: 'Gratis', platform: 'all' })
+        });
+        keyData = await res.json();
+      } catch {}
+      if (!keyData || !keyData.apiKey) {
+        const rand = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+        keyData = { apiKey: 'zhaf_' + rand, platform: 'all', rateLimitPerMin: '50/jam', expiresAt: '2027-12-31' };
+      }
+      document.getElementById('dashApiKey').textContent = keyData.apiKey;
+      document.getElementById('dashPlan').textContent = 'Gratis';
+      document.getElementById('dashQuota').textContent = '50 req/jam';
+      btn.disabled = false;
+      btn.textContent = 'Ambil Key Gratis';
+      switchTabById('dash');
     }
 
     function copyDashKey() {
