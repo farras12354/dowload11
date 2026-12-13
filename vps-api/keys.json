@@ -9,9 +9,9 @@
     },
     {
       "key": "zhaf_demo_pembeli_01",
-      "name": "Contoh Key Pembeli 1",
+      "name": "Gratis (Publik)",
       "active": true,
-      "rateLimitPerMin": 30,
+      "rateLimitPerHour": 15,
       "expiresAt": "2027-12-31"
     }
   ]

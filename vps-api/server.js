@@ -41,8 +41,20 @@ function validateApiKey(req, parsedUrl) {
     return { ok: false, status: 403, message: 'Masa aktif API Key sudah habis.' };
   }
 
-  const limit = entry.rateLimitPerMin || 60;
   const now = Date.now();
+
+  if (entry.rateLimitPerHour) {
+    const hourWindow = now - 3600000;
+    const hourTimestamps = (_rateMap.get(token + '_h') || []).filter(t => t > hourWindow);
+    if (hourTimestamps.length >= entry.rateLimitPerHour) {
+      return { ok: false, status: 429, message: `Batas kuota gratis tercapai (${entry.rateLimitPerHour} request/jam). Beli paket untuk kuota lebih besar.` };
+    }
+    hourTimestamps.push(now);
+    _rateMap.set(token + '_h', hourTimestamps);
+    return { ok: true, remaining: entry.rateLimitPerHour - hourTimestamps.length };
+  }
+
+  const limit = entry.rateLimitPerMin || 60;
   const windowStart = now - 60000;
   const timestamps = (_rateMap.get(token) || []).filter(t => t > windowStart);
 
