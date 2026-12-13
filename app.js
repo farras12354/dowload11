@@ -384,11 +384,7 @@ async function startDirectDownload(btn, url, title, ext, isRepeat = false) {
   const baseName = sanitizeName(title);
   let finalFilename = isRepeat ? `${baseName}_salinan(${_repeatCount}).${ext}` : `${baseName}.${ext}`;
 
-  // Jika URL YouTube (googlevideo / savetube), gunakan URL langsung agar tidak diblokir Google 403
-  const isDirect = downloadUrl.includes('googlevideo.com') || downloadUrl.includes('savetube');
-  const targetUrl = isDirect
-    ? downloadUrl
-    : `/api/download?url=${encodeURIComponent(downloadUrl)}&filename=${encodeURIComponent(finalFilename)}&_t=${Date.now()}`;
+  const targetUrl = `/api/download?url=${encodeURIComponent(downloadUrl)}&filename=${encodeURIComponent(finalFilename)}&_t=${Date.now()}`;
 
   showNotice(isRepeat ? 'Mengunduh salinan video ke galeri...' : 'Mengunduh video ke galeri...', 'info');
 
@@ -396,10 +392,6 @@ async function startDirectDownload(btn, url, title, ext, isRepeat = false) {
   const a = document.createElement('a');
   a.href = targetUrl;
   a.download = finalFilename;
-  if (isDirect) {
-    a.target = '_blank';
-    a.rel = 'noopener';
-  }
   a.style.display = 'none';
   document.body.appendChild(a);
   a.click();

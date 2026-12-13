@@ -126,6 +126,51 @@ const server = http.createServer(async (req, res) => {
   }
 
   const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
+
+  // Endpoint stream download (termasuk googlevideo.com dengan Content-Disposition: attachment)
+  if (parsedUrl.pathname === '/api/download') {
+    const fileUrl = parsedUrl.searchParams.get('url');
+    let rawFilename = parsedUrl.searchParams.get('filename') || 'video.mp4';
+    if (!fileUrl) {
+      res.writeHead(400);
+      return res.end(JSON.stringify({ status: false, message: 'Parameter url wajib diisi.' }));
+    }
+    if (!/\.[a-zA-Z0-9]{2,5}$/.test(rawFilename)) rawFilename += '.mp4';
+    const safeAscii = rawFilename.replace(/[^a-zA-Z0-9._-]/g, '_');
+
+    try {
+      const upstream = await fetch(fileUrl, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          'Accept': '*/*'
+        },
+        redirect: 'follow'
+      });
+      if (!upstream.ok && upstream.status >= 400) {
+        res.writeHead(upstream.status);
+        return res.end('Gagal mengunduh file dari server asal.');
+      }
+      const headers = {
+        'Content-Type': upstream.headers.get('content-type') || 'video/mp4',
+        'Content-Disposition': `attachment; filename="${safeAscii}"; filename*=UTF-8''${encodeURIComponent(rawFilename)}`,
+        'Cache-Control': 'no-cache'
+      };
+      if (upstream.headers.has('content-length')) {
+        headers['Content-Length'] = upstream.headers.get('content-length');
+      }
+      res.writeHead(200, headers);
+      const { Readable } = require('stream');
+      Readable.fromWeb(upstream.body).pipe(res);
+      return;
+    } catch (err) {
+      if (!res.headersSent) {
+        res.writeHead(500);
+        return res.end('Gagal mengunduh file: ' + err.message);
+      }
+      return;
+    }
+  }
+
   const match = parsedUrl.pathname.match(/^\/api\/downloader\/([^/]+)$/);
 
   if (!match) {
