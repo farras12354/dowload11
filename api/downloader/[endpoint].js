@@ -74,10 +74,12 @@ module.exports = async (req, res) => {
   }
 
   const vpsApiUrl = process.env.VPS_API_URL || 'http://172.93.101.78:20141';
+  const vpsApiKey = process.env.VPS_API_KEY || 'zhaf_internal_website';
 
   // 1. Utamakan API sendiri di VPS (yt-dlp)
   try {
     const vpsRes = await fetch(`${vpsApiUrl}/api/downloader/${endpoint}?url=${encodeURIComponent(targetUrl)}`, {
+      headers: { 'Authorization': `Bearer ${vpsApiKey}` },
       signal: AbortSignal.timeout(20000)
     });
     const vpsData = await vpsRes.json();

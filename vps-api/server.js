@@ -4,10 +4,56 @@ const { URL } = require('url');
 const fs = require('fs');
 
 const PORT = process.env.PORT || 3001;
-const API_SECRET = process.env.API_SECRET || '';
 const COOKIES_PATH = '/root/zhafdor-api/cookies.txt';
+const KEYS_PATH = require('path').join(__dirname, 'keys.json');
 const _cache = new Map();
+const _rateMap = new Map();
 const CACHE_TTL = 5 * 60 * 1000; // 5 menit
+
+function loadKeys() {
+  try {
+    const raw = fs.readFileSync(KEYS_PATH, 'utf8');
+    return JSON.parse(raw).keys || [];
+  } catch {
+    return [];
+  }
+}
+
+function validateApiKey(req, parsedUrl) {
+  const keys = loadKeys();
+  if (!keys.length) return { ok: true, limit: 60 };
+
+  const auth = req.headers.authorization || '';
+  const token = auth.startsWith('Bearer ')
+    ? auth.slice(7).trim()
+    : (parsedUrl.searchParams.get('apikey') || '').trim();
+
+  if (!token) {
+    return { ok: false, status: 401, message: 'API Key wajib diisi (header Authorization: Bearer <key> atau ?apikey=<key>).' };
+  }
+
+  const entry = keys.find(k => k.key === token);
+  if (!entry || !entry.active) {
+    return { ok: false, status: 403, message: 'API Key tidak valid atau sudah dinonaktifkan.' };
+  }
+
+  if (entry.expiresAt && new Date(entry.expiresAt) < new Date()) {
+    return { ok: false, status: 403, message: 'Masa aktif API Key sudah habis.' };
+  }
+
+  const limit = entry.rateLimitPerMin || 60;
+  const now = Date.now();
+  const windowStart = now - 60000;
+  const timestamps = (_rateMap.get(token) || []).filter(t => t > windowStart);
+
+  if (timestamps.length >= limit) {
+    return { ok: false, status: 429, message: `Batas request tercapai (${limit} request/menit). Coba lagi sebentar.` };
+  }
+
+  timestamps.push(now);
+  _rateMap.set(token, timestamps);
+  return { ok: true, remaining: limit - timestamps.length };
+}
 
 function runYtDlp(targetUrl) {
   return new Promise((resolve, reject) => {
@@ -116,16 +162,22 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
 
-  // Cek secret jika disetel
-  if (API_SECRET) {
-    const auth = req.headers.authorization || '';
-    if (auth !== `Bearer ${API_SECRET}`) {
-      res.writeHead(401);
-      return res.end(JSON.stringify({ status: false, message: 'Unauthorized' }));
-    }
+  // Validasi API Key & Rate Limit untuk endpoint downloader
+  const authCheck = validateApiKey(req, parsedUrl);
+  if (!authCheck.ok) {
+    res.writeHead(authCheck.status);
+    return res.end(JSON.stringify({ status: false, message: authCheck.message }));
+  }
+  if (typeof authCheck.remaining === 'number') {
+    res.setHeader('X-RateLimit-Remaining', String(authCheck.remaining));
   }
 
   const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
+
+  if (parsedUrl.pathname === '/api/status') {
+    res.writeHead(200);
+    return res.end(JSON.stringify({ status: true, service: 'Zhafdor Downloader API', version: '1.0.0' }));
+  }
 
   // Endpoint stream download (termasuk googlevideo.com dengan Content-Disposition: attachment)
   if (parsedUrl.pathname === '/api/download') {

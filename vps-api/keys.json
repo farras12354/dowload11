@@ -1,0 +1,18 @@
+{
+  "keys": [
+    {
+      "key": "zhaf_internal_website",
+      "name": "Zhafdor Official Website",
+      "active": true,
+      "rateLimitPerMin": 300,
+      "expiresAt": null
+    },
+    {
+      "key": "zhaf_demo_pembeli_01",
+      "name": "Contoh Key Pembeli 1",
+      "active": true,
+      "rateLimitPerMin": 30,
+      "expiresAt": "2027-12-31"
+    }
+  ]
+}
