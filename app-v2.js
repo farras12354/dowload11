@@ -176,8 +176,8 @@ function renderResult(data, platformLabel) {
   const vw = document.getElementById('videoWrap');
   if (previewUrl && !d.isPhoto) {
     vw.style.display = 'block';
-    vw.innerHTML = `<video class="video-preview" controls playsinline preload="metadata" referrerpolicy="no-referrer">
-      <source src="${esc(previewUrl)}" type="video/mp4"></video>`;
+    vw.innerHTML = `<video class="video-preview" controls playsinline preload="metadata" referrerpolicy="no-referrer" onerror="document.getElementById('videoWrap').style.display='none'">
+      <source src="${esc(previewUrl)}" type="video/mp4" onerror="document.getElementById('videoWrap').style.display='none'"></video>`;
   } else {
     vw.style.display = 'none'; vw.innerHTML = '';
   }
