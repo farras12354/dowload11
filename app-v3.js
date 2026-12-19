@@ -176,8 +176,8 @@ function renderResult(data, platformLabel) {
   const vw = document.getElementById('videoWrap');
   if (previewUrl && !d.isPhoto) {
     vw.style.display = 'block';
-    vw.innerHTML = `<video class="video-preview" controls playsinline preload="metadata" referrerpolicy="no-referrer" onerror="document.getElementById('videoWrap').style.display='none'">
-      <source src="${esc(previewUrl)}" type="video/mp4" onerror="document.getElementById('videoWrap').style.display='none'"></video>`;
+    vw.innerHTML = `<video class="video-preview" controls playsinline preload="metadata" referrerpolicy="no-referrer">
+      <source src="${esc(previewUrl)}" type="video/mp4" onerror="fallbackVideoPreview()"></video>`;
   } else {
     vw.style.display = 'none'; vw.innerHTML = '';
   }
@@ -457,6 +457,19 @@ if (_nt && _nl) {
   document.addEventListener('click', e => {
     if (!_nt.contains(e.target) && !_nl.contains(e.target)) tg(false);
   });
+}
+
+function fallbackVideoPreview() {
+  const vw = document.getElementById('videoWrap');
+  if (activePlatform === 'youtube' && _lastSourceUrl) {
+    const m = _lastSourceUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([A-Za-z0-9_-]{11})/);
+    if (m && m[1]) {
+      vw.style.display = 'block';
+      vw.innerHTML = `<iframe class="video-preview" style="height:320px;border:none;" src="https://www.youtube.com/embed/${esc(m[1])}" allowfullscreen></iframe>`;
+      return;
+    }
+  }
+  vw.style.display = 'none';
 }
 
 function selectPlatformQuick(platform) {
