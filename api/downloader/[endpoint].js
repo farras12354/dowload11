@@ -63,42 +63,43 @@ module.exports = async (req, res) => {
     return res.status(400).json({ status: false, message: 'Parameter endpoint dan url wajib diisi.' });
   }
 
-  const apiKey = process.env.JAGOAN_API_KEY;
-  if (!apiKey) {
-    return res.status(500).json({
-      status: false,
-      message: 'Konfigurasi server belum lengkap: JAGOAN_API_KEY belum disetel.'
-    });
+  // 0. Khusus TikTok: gunakan TikWM dulu karena super cepat (< 1 detik)
+  if (endpoint === 'tiktok') {
+    try {
+      const fastTikTok = await fetchTikWmFallback(targetUrl);
+      res.setHeader('Cache-Control', 's-maxage=180, stale-while-revalidate=60');
+      return res.status(200).json(fastTikTok);
+    } catch {
+      // Lanjut ke VPS API jika TikWM gagal
+    }
   }
 
-  try {
-    const apiUrl = `https://api.jagoanproject.com/api/downloader/${endpoint}?url=${encodeURIComponent(targetUrl)}`;
-    const response = await fetch(apiUrl, {
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
-      },
-      signal: AbortSignal.timeout(15000)
-    });
+  const vpsApiUrl = process.env.VPS_API_URL || 'http://172.93.101.78:20141';
+  const vpsApiKey = process.env.VPS_API_KEY || 'zhaf_internal_website';
 
-    const rawText = await response.text();
+  try {
+    const vpsRes = await fetch(`${vpsApiUrl}/api/downloader/${endpoint}?url=${encodeURIComponent(targetUrl)}`, {
+      headers: { 'Authorization': `Bearer ${vpsApiKey}` },
+      signal: AbortSignal.timeout(20000)
+    });
+    const rawText = await vpsRes.text();
     let data;
     try {
       data = JSON.parse(rawText);
     } catch {
       return res.status(502).json({
         status: false,
-        message: `Server API Jagoan Project sedang gangguan (${response.status}). Silakan coba lagi sebentar.`
+        message: `Server API VPS sedang gangguan (${vpsRes.status}). Silakan coba lagi sebentar.`
       });
     }
-    if (response.ok && data && data.status !== false) {
+    if (vpsRes.ok && data && data.status !== false) {
       res.setHeader('Cache-Control', 's-maxage=180, stale-while-revalidate=60');
     }
-    return res.status(response.status).json(data);
+    return res.status(vpsRes.status).json(data);
   } catch (error) {
     return res.status(502).json({
       status: false,
-      message: error.name === 'TimeoutError' ? 'Permintaan ke Jagoan Project melebihi batas waktu.' : 'Gagal menghubungi server API Jagoan Project.'
+      message: error.name === 'TimeoutError' ? 'Permintaan ke server API melebihi batas waktu.' : 'Gagal menghubungi server API VPS.'
     });
   }
 };
