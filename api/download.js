@@ -33,9 +33,10 @@ module.exports = async (req, res) => {
   try {
     const parsed = new URL(fileUrl);
     // Jika URL YouTube (Google Video / Savetube), proxy lewat VPS agar tidak 403 dan tetap Content-Disposition: attachment (tanpa pindah halaman)
-    // Jika URL YouTube (Google Video / Savetube), redirect langsung agar tidak diblokir 403 oleh Google dan tidak kena timeout 15 detik Vercel
     if (parsed.hostname.includes('googlevideo.com') || parsed.hostname.includes('savetube')) {
-      return res.redirect(302, fileUrl);
+      const vpsBase = process.env.VPS_API_URL || 'http://172.93.101.78:20141';
+      const vpsKey = process.env.VPS_API_KEY || 'zhaf_internal_website';
+      fileUrl = `${vpsBase}/api/download?url=${encodeURIComponent(fileUrl)}&filename=${encodeURIComponent(rawFilename)}&apikey=${encodeURIComponent(vpsKey)}`;
     }
   } catch (err) {
     return res.status(400).send('URL tidak valid.');
