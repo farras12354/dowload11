@@ -380,8 +380,8 @@ async function startDirectDownload(btn, url, title, ext, isRepeat = false) {
 
   let downloadUrl = url;
 
-  // Khusus YouTube: hanya re-fetch jika link sudah lebih dari 90 detik (biar klik Unduh langsung jalan instan!)
-  if (activePlatform === 'youtube' && _lastSourceUrl && (Date.now() - _lastFetchTime > 90000)) {
+  // Khusus YouTube: selalu re-fetch link terbaru saat klik Unduh agar tidak expired
+  if (activePlatform === 'youtube' && _lastSourceUrl) {
     try {
       showNotice('Menyiapkan tautan video YouTube...', 'info');
       const res = await fetch(`${BASE}/youtube-download?url=${encodeURIComponent(_lastSourceUrl)}&_t=${Date.now()}`);

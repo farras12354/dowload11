@@ -89,7 +89,7 @@ module.exports = async (req, res) => {
       const rawText = await response.text();
       const data = JSON.parse(rawText);
       if (response.ok && data && data.status !== false) {
-        res.setHeader('Cache-Control', 's-maxage=180, stale-while-revalidate=60');
+        res.setHeader('Cache-Control', 'no-store');
         return res.status(response.status).json(data);
       }
       return res.status(response.status).json(data);
