@@ -91,6 +91,9 @@ module.exports = async (req, res) => {
         message: `Server API Jagoan Project sedang gangguan (${response.status}). Silakan coba lagi sebentar.`
       });
     }
+    if (response.ok && data && data.status !== false) {
+      res.setHeader('Cache-Control', 's-maxage=180, stale-while-revalidate=60');
+    }
     return res.status(response.status).json(data);
   } catch (error) {
     return res.status(502).json({

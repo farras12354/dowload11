@@ -15,6 +15,8 @@ const PLATFORM_MAP = {
 let activePlatform = 'tiktok';
 let _lastSourceUrl = '';
 let _lastEndpoint  = '';
+let _lastFetchTime = 0;
+const _fetchCache  = new Map();
 const _downloadHistory = new Set();
 let _repeatCount = 0;
 
@@ -105,8 +107,17 @@ async function fetchDownload() {
   _lastSourceUrl = inputVal;
   _lastEndpoint  = endpoint;
 
+  const cacheKey = `${endpoint}:${inputVal}`;
+  const cached = _fetchCache.get(cacheKey);
+  if (cached && Date.now() - cached.time < 180000) {
+    _lastFetchTime = cached.time;
+    renderResult(cached.data, label);
+    setLoading(false);
+    return;
+  }
+
   const ctrl = new AbortController();
-  const tid  = setTimeout(() => ctrl.abort(), 25000);
+  const tid  = setTimeout(() => ctrl.abort(), 15000);
 
   try {
     const res  = await fetch(`${BASE}/${endpoint}?url=${encodeURIComponent(inputVal)}`, { signal: ctrl.signal });
@@ -116,6 +127,8 @@ async function fetchDownload() {
       showNotice(data.message || 'Gagal mengambil video. Pastikan link valid dan bersifat publik.', 'error');
       return;
     }
+    _lastFetchTime = Date.now();
+    _fetchCache.set(cacheKey, { data, time: _lastFetchTime });
     renderResult(data, label);
   } catch (err) {
     clearTimeout(tid);
@@ -367,8 +380,8 @@ async function startDirectDownload(btn, url, title, ext, isRepeat = false) {
 
   let downloadUrl = url;
 
-  // Khusus YouTube: link Savetube cepat expired (hanya 1-2 menit), jadi re-fetch link baru saat klik Unduh
-  if (activePlatform === 'youtube' && _lastSourceUrl) {
+  // Khusus YouTube: hanya re-fetch jika link sudah lebih dari 90 detik (biar klik Unduh langsung jalan instan!)
+  if (activePlatform === 'youtube' && _lastSourceUrl && (Date.now() - _lastFetchTime > 90000)) {
     try {
       showNotice('Menyiapkan tautan video YouTube...', 'info');
       const res = await fetch(`${BASE}/youtube-download?url=${encodeURIComponent(_lastSourceUrl)}&_t=${Date.now()}`);
