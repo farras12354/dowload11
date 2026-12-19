@@ -465,7 +465,7 @@ function fallbackVideoPreview() {
     const m = _lastSourceUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([A-Za-z0-9_-]{11})/);
     if (m && m[1]) {
       vw.style.display = 'block';
-      vw.innerHTML = `<iframe class="video-preview" style="height:320px;border:none;" src="https://www.youtube.com/embed/${esc(m[1])}" allowfullscreen></iframe>`;
+      vw.innerHTML = `<iframe class="video-preview" style="height:320px;border:none;" src="https://www.youtube.com/embed/${esc(m[1])}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
       return;
     }
   }
