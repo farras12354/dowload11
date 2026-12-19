@@ -74,6 +74,33 @@ module.exports = async (req, res) => {
     }
   }
 
+  // 1. Khusus YouTube: gunakan Jagoan Project API agar tidak perlu ganti cookies.txt terus
+  const jagoanKey = process.env.JAGOAN_API_KEY;
+  if (endpoint === 'youtube-download' && jagoanKey) {
+    try {
+      const apiUrl = `https://api.jagoanproject.com/api/downloader/${endpoint}?url=${encodeURIComponent(targetUrl)}`;
+      const response = await fetch(apiUrl, {
+        headers: {
+          'Authorization': `Bearer ${jagoanKey}`,
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+        },
+        signal: AbortSignal.timeout(15000)
+      });
+      const rawText = await response.text();
+      const data = JSON.parse(rawText);
+      if (response.ok && data && data.status !== false) {
+        res.setHeader('Cache-Control', 's-maxage=180, stale-while-revalidate=60');
+        return res.status(response.status).json(data);
+      }
+      return res.status(response.status).json(data);
+    } catch {
+      return res.status(502).json({
+        status: false,
+        message: 'Server API Jagoan Project untuk YouTube sedang gangguan. Silakan coba lagi sebentar.'
+      });
+    }
+  }
+
   const vpsApiUrl = process.env.VPS_API_URL || 'http://172.93.101.78:20141';
   const vpsApiKey = process.env.VPS_API_KEY || 'zhaf_internal_website';
 
